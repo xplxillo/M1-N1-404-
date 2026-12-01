@@ -1,0 +1,47 @@
+/* @ai-module: film-medium-overlay */
+.film-medium-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 90; /* 覆盖包括 UI 在内的一切 */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.medium-scratches {
+  position: absolute;
+  inset: -6px;
+  opacity: 0.22;
+  animation: scanned-film-gate 333ms steps(4, end) infinite alternate;
+  mix-blend-mode: screen;
+  background-image: url('/assets/ui/tex_film_dust_353.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+@keyframes scanned-film-gate {
+  to { transform: translate3d(4px, -3px, 0); }
+}
+
+/* 门闪：整屏亮度 ±6% 持续 1 帧 */
+.film-medium-layer.gate-up {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.film-medium-layer.gate-down {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* 事件触发 R/B 水平通道错位 1.2px */
+.film-medium-layer.channel-shift {
+  box-shadow: inset 1.2px 0 0 #ff2e88, inset -1.2px 0 0 #00e5ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medium-scratches { animation: none; }
+  .film-medium-layer.gate-up,
+  .film-medium-layer.gate-down,
+  .film-medium-layer.channel-shift {
+    background: none;
+    box-shadow: none;
+  }
+}

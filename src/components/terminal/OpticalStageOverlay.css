@@ -1,0 +1,194 @@
+/* @ai-module: optical-stage-overlay */
+/* 严格遵循五层架构：零粒子、零模糊、零缓动、真黑 #000000、正文 #F2F2F2、唯一荧光焦点 */
+.optical-stage-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+  font-family: var(--font-tech);
+  font-variant-numeric: tabular-nums;
+}
+
+/* @ai-layer: layer3-shaft-typography (9px 极小区块编号，待机完全静止) */
+.shaft-meta {
+  position: absolute;
+  color: #f2f2f2;
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: 0.22em;
+  opacity: 0.62;
+  user-select: none;
+}
+
+.meta-top-right {
+  top: 14px;
+  right: 16px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meta-code {
+  font-weight: 700;
+  opacity: 1;
+}
+
+.meta-sub {
+  opacity: 0.6;
+}
+
+.meta-vertical-left {
+  display: none;
+}
+
+.meta-vertical-right {
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+}
+
+/* Space 屏息瞬间：外围文字全部熄灭，只留纯舞台中央 */
+.is-breath .shaft-meta,
+.is-frozen .shaft-meta,
+.is-breath .takeuchi-caption,
+.is-frozen .takeuchi-caption {
+  opacity: 0;
+}
+
+/* @ai-layer: takeuchi-floating-caption (武内宣之式冰青明朝字幕，置于右上方留白不压窗框) */
+.takeuchi-caption {
+  position: absolute;
+  right: 26px;
+  top: 42px;
+  font-family: var(--font-serif);
+  font-size: clamp(14px, 1.5vw, 19px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #8ee8ff;
+  text-shadow: 1px 1px 0 #000000, -1px -1px 0 #000000;
+  pointer-events: none;
+  user-select: none;
+}
+
+.is-critical .takeuchi-caption {
+  color: #ff2e88;
+}
+
+/* @ai-layer: rangefinder-split-lines (1px 旁轴裂像分划线，零缓动实时响应) */
+.horizon-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(242, 242, 242, 0.24);
+  transform: translateY(var(--horizon-y, 0px));
+}
+
+.horizon-line.axis-aligned {
+  background: #f2f2f2;
+}
+
+.split-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 65%;
+  width: 1px;
+  background: rgba(242, 242, 242, 0.18);
+}
+
+.rail-left {
+  transform: translateX(calc(-1 * var(--split-gap, 220px)));
+}
+
+.rail-right {
+  transform: translateX(var(--split-gap, 220px));
+}
+
+.split-rail.axis-aligned {
+  background: #f2f2f2;
+}
+
+/* 进入锁定区与临界充能：分划线硬切高亮为唯一品红焦点 */
+.is-critical .horizon-line,
+.is-critical .split-rail {
+  background: #ff2e88;
+}
+
+/* 滑出瞬间：分划线切为酸绿警示 */
+.is-slipping .horizon-line,
+.is-slipping .split-rail {
+  background: #c6ff00;
+}
+
+/* @ai-layer: aperture-crop-frame (四角 L 型取景器 + 0.6s 窒息收框) */
+.aperture-crop-box {
+  position: absolute;
+  left: var(--crop-inset-x, 0%);
+  right: var(--crop-inset-x, 0%);
+  top: var(--crop-inset-y, 0%);
+  bottom: var(--crop-inset-y, 0%);
+  margin: 26px;
+}
+
+.aperture-crop-box .corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(242, 242, 242, 0.55);
+  border-style: solid;
+  border-width: 0;
+}
+
+.aperture-crop-box .tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.aperture-crop-box .tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.aperture-crop-box .bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.aperture-crop-box .br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+
+.in-magnet .aperture-crop-box .corner {
+  width: 22px;
+  height: 22px;
+  border-color: #f2f2f2;
+  border-width: 0;
+}
+.in-magnet .aperture-crop-box .tl { border-top-width: 2px; border-left-width: 2px; }
+.in-magnet .aperture-crop-box .tr { border-top-width: 2px; border-right-width: 2px; }
+.in-magnet .aperture-crop-box .bl { border-bottom-width: 2px; border-left-width: 2px; }
+.in-magnet .aperture-crop-box .br { border-bottom-width: 2px; border-right-width: 2px; }
+
+.is-critical .aperture-crop-box .corner {
+  border-color: #ff2e88;
+}
+
+.prism-lock-tag {
+  position: absolute;
+  top: 4px;
+  left: 20px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #00e5ff;
+}
+
+/* 滑出瞬间：2 帧真纯黑竖向侧幕硬切（无淡入淡出） */
+.slip-black-curtain {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  animation: slip-curtain-2f 66ms steps(2) forwards;
+}
+
+@keyframes slip-curtain-2f {
+  0% { clip-path: inset(0 0 0 0); opacity: 1; }
+  50% { clip-path: inset(0 58% 0 0); opacity: 1; }
+  100% { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slip-black-curtain {
+    display: none;
+  }
+}

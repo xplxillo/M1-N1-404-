@@ -1,0 +1,36 @@
+.theater-fullscreen {
+  display: grid;
+  place-items: center;
+  background: #030405;
+}
+
+.theater-fullscreen > .terminal-viewport {
+  width: min(100%, 239dvh);
+  height: auto;
+  aspect-ratio: 2.39 / 1;
+  container-type: size;
+}
+
+.theater-fullscreen .terminal-reset {
+  border-color: #9cafad61;
+  background: #080d10bb;
+  color: #d0d8d2;
+}
+
+.theater-fullscreen .shard-dock-slot {
+  border-color: #9cafad61;
+  background: #080d10bb;
+}
+
+.theater-fullscreen .window-404-frame {
+  width: clamp(100px, 31cqh, 230px);
+  height: clamp(145px, 48cqh, 320px);
+}
+
+@media (max-width: 680px) and (orientation: portrait) {
+  .theater-fullscreen > .terminal-viewport {
+    width: 100%;
+    height: min(520px, 100dvh);
+    aspect-ratio: auto;
+  }
+}

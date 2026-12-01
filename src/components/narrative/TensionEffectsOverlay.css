@@ -1,0 +1,168 @@
+/* @ai-module: tension-effects-overlay */
+.tension-effects-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+/* 1-2 帧叙事用整屏负片反相 */
+.narrative-invert-flash {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  mix-blend-mode: difference;
+}
+
+/* 140ms 全屏 -18° 对角线 RES_INVERT 撕裂带 */
+.diagonal-res-slash {
+  position: absolute;
+  top: 50%;
+  left: -20%;
+  right: -20%;
+  height: 64px;
+  background: #ffffff;
+  mix-blend-mode: difference;
+  transform: translateY(-50%) rotate(-18deg);
+  animation: slash-cut 140ms steps(2) forwards;
+}
+
+/* 1. 棱镜对齐 +32°：全屏 32° 冰青双层光学刀锋斩切 */
+.prism-align-slash {
+  position: absolute;
+  top: 47%;
+  left: -25%;
+  right: -25%;
+  height: 28px;
+  background: #00e5ff;
+  border-top: 4px solid #ffffff;
+  border-bottom: 4px solid #000000;
+  transform: translateY(-50%) rotate(32deg);
+  animation: prism-blade-cut 180ms steps(3) forwards;
+}
+
+/* 2. 仰角对齐 +6.4°：全屏水平地平线激光闸刀 */
+.pitch-horizon-slash {
+  position: absolute;
+  top: 47%;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: #ffffff;
+  border-top: 4px solid #00e5ff;
+  border-bottom: 4px solid #000000;
+  transform: translateY(-50%);
+  animation: pitch-horizon-cut 180ms steps(3) forwards;
+}
+
+/* 3. 距离对齐 48.20m：左右双垂线测距铡刀狠狠拍向 404 窗框 */
+.dist-clamp-blade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 65%;
+  width: 26px;
+  background: #ff2e88;
+  border-left: 3px solid #ffffff;
+  border-right: 3px solid #000000;
+}
+
+.dist-clamp-blade.clamp-left {
+  animation: clamp-left-snap 180ms steps(3) forwards;
+}
+
+.dist-clamp-blade.clamp-right {
+  animation: clamp-right-snap 180ms steps(3) forwards;
+}
+
+@keyframes prism-blade-cut {
+  0% { transform: translateY(-50%) rotate(32deg) scaleY(2.2); opacity: 1; }
+  45% { transform: translateY(-50%) rotate(32deg) scaleY(0.7); background: #ffffff; opacity: 1; }
+  100% { transform: translateY(-50%) rotate(32deg) scaleY(0.08); opacity: 0; }
+}
+
+@keyframes pitch-horizon-cut {
+  0% { transform: translateY(-50%) scaleY(2.4); background: #00e5ff; opacity: 1; }
+  50% { transform: translateY(-50%) scaleY(0.5); background: #ffffff; opacity: 1; }
+  100% { transform: translateY(-50%) scaleY(0.06); opacity: 0; }
+}
+
+@keyframes clamp-left-snap {
+  0% { transform: translateX(-240px) scaleX(1.8); opacity: 1; }
+  50% { transform: translateX(-110px) scaleX(0.7); background: #ffffff; opacity: 1; }
+  100% { transform: translateX(-100px) scaleX(0.08); opacity: 0; }
+}
+
+@keyframes clamp-right-snap {
+  0% { transform: translateX(220px) scaleX(1.8); opacity: 1; }
+  50% { transform: translateX(90px) scaleX(0.7); background: #ffffff; opacity: 1; }
+  100% { transform: translateX(80px) scaleX(0.08); opacity: 0; }
+}
+
+@keyframes slash-cut {
+  0% { transform: translateY(-50%) rotate(-18deg) scaleY(1.25); }
+  50% { transform: translateY(-50%) rotate(-18deg) scaleY(0.85); }
+  100% { transform: translateY(-50%) rotate(-18deg) scaleY(0.2); opacity: 0; }
+}
+
+/* 非对称砸屏巨型印章（零缓动，steps(2) 1.75x -> 1.0x 硬砸） */
+.tension-stamp {
+  position: absolute;
+  padding: 8px 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 4.2vw, 38px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  animation: stamp-slam 90ms steps(2) forwards;
+}
+
+.tension-stamp.variant-warn {
+  color: #000000;
+  background: #c6ff00;
+  border: 3px solid #000000;
+}
+
+.tension-stamp.variant-prism {
+  color: #00e5ff;
+  background: #000000;
+  border: 2px solid #00e5ff;
+  outline: 4px solid #000000;
+}
+
+.tension-stamp.variant-dist {
+  color: #ff2e88;
+  background: #000000;
+  border: 2px solid #ff2e88;
+  outline: 4px solid #000000;
+}
+
+.tension-stamp.corner-top-right {
+  top: 24px;
+  right: 28px;
+  transform: rotate(5deg);
+}
+
+.tension-stamp.corner-bottom-left {
+  bottom: 88px;
+  left: 32%;
+  transform: rotate(-7deg);
+}
+
+@keyframes stamp-slam {
+  0% { scale: 1.75; }
+  100% { scale: 1.0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .narrative-invert-flash,
+  .diagonal-res-slash,
+  .prism-align-slash,
+  .pitch-horizon-slash,
+  .dist-clamp-blade {
+    display: none;
+  }
+  .tension-stamp {
+    animation: none;
+  }
+}

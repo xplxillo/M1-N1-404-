@@ -1,0 +1,314 @@
+/* @ai-module: vibe-ruler-hud */
+/* 精密游标卡尺动效：主次滚动刻度带 + 240ms 数值追随剪影条 + 速度剪切倾斜 + 33ms 棘轮脉冲 */
+.vibe-hud-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  font-variant-numeric: tabular-nums;
+}
+
+.giant-hold-countdown {
+  position: absolute;
+  left: 65%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif);
+  font-size: clamp(120px, 19vw, 240px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: #f2f2f2;
+  opacity: 0.16;
+  pointer-events: none;
+  user-select: none;
+}
+
+.center-reticle {
+  position: absolute;
+  top: 47%;
+  left: 65%;
+  width: 168px;
+  height: 168px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.center-reticle.in-zone {
+  animation: reticleTremor 120ms steps(2) infinite;
+}
+
+.center-reticle.slipping {
+  animation: reticleSlip 90ms steps(2) 2;
+}
+
+.lock-arc-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.reticle-readout {
+  position: absolute;
+  top: calc(100% + 14px);
+  min-width: max-content;
+  font-family: var(--font-tech);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #f2f2f2;
+  background: #000000;
+  padding: 3px 8px;
+}
+
+.hold-timer {
+  color: #ff2e88;
+  font-weight: 700;
+}
+
+.slip-warn {
+  color: #c6ff00;
+  font-weight: 700;
+}
+
+.skew-ruler {
+  pointer-events: auto;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+  border: 0;
+  border-top: 2px solid rgba(242, 242, 242, 0.55);
+}
+
+.skew-ruler.is-dragging {
+  cursor: grabbing;
+  border-top-color: #f2f2f2;
+}
+
+.skew-ruler.is-slipping {
+  border-top-color: #c6ff00;
+  animation: ruler-slip-jolt 90ms steps(2) 2;
+}
+
+.dist-ruler {
+  position: absolute;
+  left: calc(30% + 24px);
+  right: 24px;
+  bottom: 22px;
+  background: rgba(0, 0, 0, 0.72);
+  padding: 8px 10px 8px;
+}
+
+.pitch-ruler-flow {
+  position: relative;
+  width: 100%;
+  background: rgba(242, 242, 242, 0.03);
+  padding: 10px 8px 6px;
+}
+
+.flow-readout {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: #f2f2f2;
+  transform: skewX(var(--vel-skew, 0deg));
+}
+
+.flow-readout strong {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.lock-pin {
+  font-size: 9px;
+  color: #00e5ff;
+}
+
+.skew-ruler-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-tech);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: rgba(242, 242, 242, 0.72);
+  margin-bottom: 8px;
+}
+
+.skew-target {
+  color: #f2f2f2;
+}
+
+.skew-track {
+  position: relative;
+  height: 32px;
+  background: rgba(242, 242, 242, 0.04);
+  border-bottom: 1px solid rgba(242, 242, 242, 0.35);
+  overflow: hidden;
+}
+
+/* 靶点区间精密咬合槽 */
+.target-zone-bracket {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  border-left: 1px solid rgba(242, 242, 242, 0.5);
+  border-right: 1px solid rgba(242, 242, 242, 0.5);
+  background: rgba(242, 242, 242, 0.08);
+  pointer-events: none;
+}
+
+.magnet-active .target-zone-bracket,
+.axis-locked .target-zone-bracket {
+  border-color: #00e5ff;
+  background: rgba(0, 229, 255, 0.14);
+}
+
+/* 真实机械游标双层滚动刻度带（主刻度每 60px + 次刻度每 12px，随数值反向滚动） */
+.skew-ticks-scroll {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(242, 242, 242, 0.85) 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(90deg, rgba(242, 242, 242, 0.38) 0 1px, transparent 1px 12px);
+  background-size: 60px 100%, 12px 52%;
+  background-repeat: repeat-x;
+  background-position: var(--tape-x, 0px) 0, var(--tape-x, 0px) 100%;
+}
+
+/* 唯一允许缓动的数值追随剪影条（cubic-bezier(.16, 1, .3, 1) 240ms） */
+.needle-trail-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(242, 242, 242, 0.11);
+  border-right: 1px solid rgba(242, 242, 242, 0.35);
+  transition: width 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.magnet-active .needle-trail-bar,
+.axis-locked .needle-trail-bar {
+  background: rgba(0, 229, 255, 0.14);
+  border-right-color: #00e5ff;
+}
+
+/* 游标针：随拖动速度产生实时剪切倾斜，零缓动硬跟手 */
+.skew-needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #f2f2f2;
+  transform: translateX(-50%) skewX(var(--vel-skew, 0deg));
+}
+
+/* 跨过刻度齿的 33ms 棘轮步进脉冲 */
+.tick-pulse .skew-needle {
+  width: 6px;
+  background: #ffffff;
+}
+
+.skew-ruler.magnet-active .skew-needle,
+.skew-ruler.axis-locked .skew-needle {
+  background: #00e5ff;
+  width: 5px;
+}
+
+.skew-ruler.is-slipping .skew-needle {
+  background: #c6ff00;
+}
+
+/* 进入磁吸区瞬间 2 帧硬切咬合闪现 */
+.magnet-snap-flash .skew-track {
+  background: #00e5ff;
+}
+
+.magnet-snap-flash .skew-bleed-readout {
+  text-shadow: -2px 0 #ff2e88, 2px 0 #00e5ff;
+  transform: skewX(var(--vel-skew, 0deg)) scale(1.12);
+}
+
+.skew-bleed-readout {
+  position: absolute;
+  right: 4px;
+  top: -42px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: #f2f2f2;
+  line-height: 0.9;
+  transform: skewX(var(--vel-skew, 0deg));
+  transform-origin: right bottom;
+}
+
+.skew-bleed-readout strong {
+  font-size: 50px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.skew-bleed-readout .unit {
+  font-family: var(--font-tech);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(242, 242, 242, 0.65);
+}
+
+.skew-ruler.magnet-active,
+.skew-ruler.axis-locked {
+  border-top-color: #00e5ff;
+}
+
+.skew-ruler.magnet-active .skew-bleed-readout,
+.skew-ruler.axis-locked .flow-readout {
+  color: #00e5ff;
+}
+
+.magnet-slash {
+  color: #ff2e88;
+  font-weight: 900;
+  font-size: 26px;
+}
+
+@keyframes reticleTremor {
+  0% { transform: translate(-50%, -50%); }
+  100% { transform: translate(calc(-50% + 1px), calc(-50% - 1px)); }
+}
+
+@keyframes reticleSlip {
+  0% { transform: translate(-48%, -50%); }
+  100% { transform: translate(-52%, -50%); }
+}
+
+@keyframes ruler-slip-jolt {
+  0% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+@media (max-width: 780px) {
+  .center-reticle, .giant-hold-countdown { left: 50%; }
+  .dist-ruler { left: 16px; right: 16px; bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .center-reticle.in-zone,
+  .center-reticle.slipping,
+  .skew-ruler.is-slipping {
+    animation: none;
+  }
+  .needle-trail-bar {
+    transition: none;
+  }
+}

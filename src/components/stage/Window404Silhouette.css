@@ -1,0 +1,85 @@
+/* @ai-module: window-404-silhouette */
+/* 彻底告别悬空白框贴纸：嵌入式实拍混凝土墙体剧场特写 + 黑色电影百叶窗斜影 */
+.telephoto-rig {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 隐藏廉价悬浮标签与牵引虚线，改用建筑立面本身做空间交代 */
+.building-source-anchor,
+.telephoto-leaders-svg,
+.inset-top-strip {
+  display: none;
+}
+
+/* 404 窗嵌入右侧主舞台中心（适配 16:9 黄金画幅比例） */
+.window-404-frame {
+  position: absolute;
+  top: 47%;
+  left: 65%;
+  width: 26%;
+  height: 58%;
+  transform: translate(-50%, -50%);
+  border: 0;
+  outline: 14px solid #000000;
+  box-shadow: 0 0 0 15px rgba(242, 242, 242, 0.12);
+  overflow: hidden;
+  isolation: isolate;
+  background: #000000;
+  opacity: 1;
+}
+
+/* 观测冷态窗底：纯净银白版画纸基 + 顶部硬切普鲁士深蓝几何块（零平滑渐变） */
+.window-404-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    /* 顶部硬边深钴蓝切块（武内宣之式纯平色块，无渐变） */
+    linear-gradient(180deg, #0b4f8a 0 18%, transparent 18% 100%),
+    /* 极克制银灰冷光纸底 */
+    #cfd6dc;
+}
+
+/* 极克制 45° 丝网暗部质感 */
+.window-halftone-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image:
+    radial-gradient(#000000 1.1px, transparent 1.2px),
+    radial-gradient(#000000 1.1px, transparent 1.2px);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+}
+
+.window-three-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* 锁定爆发态（POP_CLASH）：纯白底盘 × 唯一纯平荧光品红剪影拼贴（新房式极致反差） */
+.window-404-frame.pop-clash {
+  outline: 14px solid #000000;
+  box-shadow: 0 0 0 16px #f2f2f2;
+  background: #f2f2f2;
+}
+
+.window-404-frame.pop-clash .window-404-backdrop {
+  background: #f2f2f2;
+  opacity: 1;
+  filter: none;
+}
+
+@media (max-width: 780px) {
+  .window-404-frame {
+    left: 50%;
+  }
+}

@@ -1,0 +1,20 @@
+/* @ai-module: global-typography-tokens */
+:root {
+  /* 主展示衬线：Shippori Mincho（しっぽり明朝，天然统一汉字与锐利衬线数字） */
+  --font-serif: "Shippori Mincho", "Didot", "Songti SC", "Hiragino Mincho ProN", "Noto Serif SC", Georgia, serif;
+  /* 工业精密英文铭文（瘦长冷峻，告别圆润终端代码感） */
+  --font-tech: "DIN Alternate", "DIN Condensed", "Helvetica Neue", ui-monospace, SFMono-Regular, monospace;
+  /* 严格等宽数据读数 */
+  --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color: #f2f2f2;
+  background: #000000;
+  font: 14px/1.5 var(--font-tech);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #000000; }
+button { font: inherit; }
+button:focus-visible { outline: 2px solid #00e5ff; outline-offset: 3px; }

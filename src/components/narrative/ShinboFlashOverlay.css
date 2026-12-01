@@ -1,0 +1,142 @@
+/* @ai-module: shinbo-flash-overlay */
+.hitstop-freeze-veil {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  mix-blend-mode: difference;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.shinbo-black-buffer {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  z-index: 65;
+}
+
+.shinbo-card-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* 极端对比配色：真黑 #000000 / 文字 #F2F2F2 / 主荧光 #FF2E88 / 次荧光 #00E5FF */
+.shinbo-card-stage.theme-bw {
+  background: #000000;
+  color: #f2f2f2;
+}
+
+.shinbo-card-stage.theme-wb {
+  background: #f2f2f2;
+  color: #000000;
+}
+
+.shinbo-card-stage.theme-pop-magenta {
+  background: #ff2e88;
+  color: #000000;
+}
+
+.shinbo-card-stage.theme-pop-yellow {
+  background: #00e5ff;
+  color: #000000;
+}
+
+.shinbo-card-code {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  font-family: var(--font-tech);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+}
+
+.shinbo-card-main {
+  font-family: var(--font-serif);
+  font-size: clamp(54px, 11vw, 138px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 0.94;
+}
+
+.layout-vertical .shinbo-card-main {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.14em;
+}
+
+.layout-bleed-left {
+  align-items: flex-start;
+  text-align: left;
+  padding-left: 0;
+}
+
+.layout-bleed-left .shinbo-card-main {
+  transform: translateX(-8px);
+}
+
+.shinbo-card-sub {
+  margin-top: 18px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  border-top: 2px solid currentColor;
+  padding-top: 8px;
+}
+
+.monologue-ready-banner {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  background: #050508;
+  border: 2px solid #ffffff;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.monologue-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #ffe600;
+  letter-spacing: 0.14em;
+}
+
+.monologue-line {
+  font-size: 16px;
+  color: #ffffff;
+  line-height: 1.5;
+}
+
+.monologue-replay-btn {
+  align-self: flex-end;
+  background: #ff2a85;
+  color: #050508;
+  border: none;
+  padding: 7px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .shinbo-card-sub { font-size: 10px; }
+  .monologue-ready-banner { inset: auto 12px 14px; padding: 12px; }
+  .monologue-line { font-size: 14px; }
+  .monologue-replay-btn { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hitstop-freeze-veil, .shinbo-card-stage, .shinbo-black-buffer { display: none; }
+}

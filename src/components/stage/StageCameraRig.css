@@ -1,0 +1,206 @@
+.camera-rig-shell {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.stage-camera-rig {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* 2.5D 视差底盘 */
+.camera-parallax-bg {
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.brutalist-silhouette-layer {
+  position: absolute;
+  inset: 0;
+  background:
+    /* 左翼粗野主义混凝土块 */
+    linear-gradient(90deg, #06080c 0 18%, transparent 18% 100%),
+    /* 右翼阶梯塔楼 */
+    linear-gradient(270deg, #07090d 0 21%, transparent 21% 100%),
+    /* 中景天际线硬边切块 */
+    linear-gradient(180deg, transparent 0 58%, #090c11 58% 100%),
+    /* 极细垂直结构线 */
+    repeating-linear-gradient(90deg, transparent 0 63px, #8ca5b80d 63px 64px),
+    /* 冷夜雾底 (#1A2026 -> #2E383F 饱和度 <=8%) */
+    radial-gradient(ellipse at 50% 44%, #2E383F 0%, #1A2026 52%, #000000 92%);
+}
+
+/* 复古 45° 错位丝网印刷网点（聚焦外围暗部，保持中央视窗干净） */
+.retro-halftone-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image:
+    radial-gradient(#9ee9f522 1px, transparent 1.2px),
+    radial-gradient(#040507 1.3px, transparent 1.5px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+  mask-image: radial-gradient(ellipse at 50% 50%, transparent 22%, #000 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, transparent 22%, #000 72%);
+}
+
+.parallax-photo-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 41% 52%;
+  opacity: 0.62;
+  filter: grayscale(1) contrast(1.55) brightness(0.88);
+}
+
+/* 0.45s 临界抽真空：压暗外围背景 18% */
+.critical-hold .camera-parallax-bg {
+  filter: brightness(0.72) contrast(1.35);
+}
+
+/* Space 屏息：纯黑白复印机版画抽色 + 11% 宽银幕压条 */
+.breath-active .camera-parallax-bg {
+  filter: grayscale(1) contrast(2.2) brightness(0.68);
+}
+
+.mode-pop .camera-parallax-bg {
+  filter: grayscale(1) contrast(2.8) brightness(0.92);
+}
+
+.breath-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 22%, #000000e6 68%, #000000 100%);
+}
+
+.breath-active .breath-vignette {
+  opacity: 1;
+}
+
+.letterbox-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 11%;
+  background: #000000;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.letterbox-top {
+  top: 0;
+  transform: translateY(-100%);
+  border-bottom: 1px solid #2a313a;
+}
+
+.letterbox-bottom {
+  bottom: 0;
+  transform: translateY(100%);
+  border-top: 1px solid #2a313a;
+}
+
+.breath-active .letterbox-top,
+.breath-active .letterbox-bottom,
+.critical-hold .letterbox-top,
+.critical-hold .letterbox-bottom {
+  transform: translateY(0);
+}
+
+.breath-active .letterbox-top {
+  animation: breath-edge-warn 84ms steps(2) infinite;
+}
+
+@keyframes breath-edge-warn {
+  0% { border-bottom-color: #2a313a; }
+  50% { border-bottom-color: #ff2a85; }
+}
+
+/* @ai-layer: film-texture */
+.film-grain-overlay {
+  position: absolute;
+  inset: -16px;
+  pointer-events: none;
+  z-index: 7;
+  opacity: 0.2;
+  mix-blend-mode: screen;
+  background-image: url('/assets/ui/tex_film_dust_353.jpg');
+  background-size: cover;
+  background-position: center;
+  animation: film-grain-12fps 333ms steps(4) infinite;
+}
+
+.negative-chem-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background-image: url('/assets/ui/tex_negative_chem_176.jpg');
+  background-size: cover;
+  background-position: center;
+  transition: opacity 120ms linear;
+}
+
+.critical-hold .negative-chem-overlay {
+  opacity: 0.16;
+}
+
+.mode-pop .negative-chem-overlay {
+  opacity: 0.32;
+}
+
+.parallax-photo-layer.pop-photo {
+  opacity: 0.65;
+  filter: grayscale(1) contrast(1.85);
+}
+
+@keyframes film-grain-12fps {
+  0% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-4px, 3px, 0); }
+  50% { transform: translate3d(3px, -5px, 0); }
+  75% { transform: translate3d(-2px, -2px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-camera-rig,
+  .camera-parallax-bg,
+  .letterbox-bar,
+  .film-grain-overlay {
+    animation: none;
+    transition: none;
+  }
+}
+
+.camera-rig-shell:not(.mode-pop) .brutalist-silhouette-layer {
+  background: #0b151a url('/assets/photo/act1_win_lit_night.jpg') center 48% / cover no-repeat;
+  filter: brightness(.69) saturate(.66);
+}
+
+.parallax-photo-layer:not(.pop-photo) {
+  object-position: 50% 42%;
+  opacity: .92;
+  filter: brightness(.78) saturate(.75);
+  mask-image: linear-gradient(90deg, #000 0%, #000 23%, transparent 60%);
+}
+
+.camera-parallax-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 46%, transparent 18%, #03060830 57%, #020406d4 100%),
+    linear-gradient(0deg, #030608b8, transparent 23%, transparent 80%, #03060868);
+}
